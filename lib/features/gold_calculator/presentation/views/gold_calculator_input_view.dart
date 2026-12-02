@@ -159,16 +159,25 @@ class _GoldCalculatorInputViewState extends State<GoldCalculatorInputView> {
                         color: context.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Simulasi perhitungan keuntungan investasi emas fisik berdasarkan harga pasar.',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: context.textSecondary,
-                        height: 1.4,
+                    const SizedBox(height: 8),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: context.cardBg,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: context.borderColor),
+                      ),
+                      child: Text(
+                        'Simulasi perhitungan keuntungan investasi emas fisik berdasarkan Harga Beli (HB) dan Harga Jual (HJ) dalam USD/troy oz yang dikonversi ke Rupiah per gram (1 troy oz = 31,1 gram) sesuai kurs USD/IDR dan modal awal.',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: context.textSecondary,
+                          height: 1.5,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 20),
 
                     // ── INPUT FIELDS CARD ───────────────────────────────
                     Container(

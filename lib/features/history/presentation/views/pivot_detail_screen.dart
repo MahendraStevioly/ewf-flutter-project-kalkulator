@@ -230,23 +230,23 @@ class PivotDetailScreen extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          _levelRow(context, 'R4', entry.r4, AppColors.negative),
+                          _levelRow(context, 'R4', entry.r4, const Color(0xFF16A34A)),
                           _levelDivider(context),
-                          _levelRow(context, 'R3', entry.r3, AppColors.negative),
+                          _levelRow(context, 'R3', entry.r3, const Color(0xFF16A34A)),
                           _levelDivider(context),
-                          _levelRow(context, 'R2', entry.r2, AppColors.negative),
+                          _levelRow(context, 'R2', entry.r2, const Color(0xFF16A34A)),
                           _levelDivider(context),
-                          _levelRow(context, 'R1', entry.r1, AppColors.negative),
+                          _levelRow(context, 'R1', entry.r1, const Color(0xFF16A34A)),
                           _levelDivider(context),
-                          _levelRow(context, 'PP', entry.pp, context.textPrimary, isPivot: true),
+                          _levelRow(context, 'PP', entry.pp, AppColors.primary, isPivot: true),
                           _levelDivider(context),
-                          _levelRow(context, 'S1', entry.s1, AppColors.positive),
+                          _levelRow(context, 'S1', entry.s1, const Color(0xFFDC2626)),
                           _levelDivider(context),
-                          _levelRow(context, 'S2', entry.s2, AppColors.positive),
+                          _levelRow(context, 'S2', entry.s2, const Color(0xFFDC2626)),
                           _levelDivider(context),
-                          _levelRow(context, 'S3', entry.s3, AppColors.positive),
+                          _levelRow(context, 'S3', entry.s3, const Color(0xFFDC2626)),
                           _levelDivider(context),
-                          _levelRow(context, 'S4', entry.s4, AppColors.positive),
+                          _levelRow(context, 'S4', entry.s4, const Color(0xFFDC2626)),
                         ],
                       ),
                     ),
@@ -284,25 +284,60 @@ class PivotDetailScreen extends StatelessWidget {
 
   Widget _levelRow(BuildContext context, String label, double value, Color color, {bool isPivot = false}) {
     return Container(
-      color: isPivot ? context.chipBg : Colors.transparent,
+      decoration: isPivot
+          ? BoxDecoration(
+              color: AppColors.primary.withAlpha(context.isDarkMode ? 35 : 22),
+              border: Border(
+                left: const BorderSide(color: AppColors.primary, width: 4),
+                top: BorderSide(color: AppColors.primary.withAlpha(80)),
+                bottom: BorderSide(color: AppColors.primary.withAlpha(80)),
+              ),
+            )
+          : null,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        padding: EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: isPivot ? 16 : 13,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: isPivot ? FontWeight.w800 : FontWeight.w600,
-                color: color,
-              ),
+            Row(
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: isPivot ? 16 : 13,
+                    fontWeight: isPivot ? FontWeight.w900 : FontWeight.w700,
+                    color: color,
+                  ),
+                ),
+                if (isPivot) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: const Text(
+                      'PIVOT POINT',
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
             Text(
               value.toStringAsFixed(2),
               style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
+                fontSize: isPivot ? 16 : 13,
+                fontWeight: isPivot ? FontWeight.w900 : FontWeight.w700,
                 color: color,
               ),
             ),

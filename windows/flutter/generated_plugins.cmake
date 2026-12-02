@@ -4,6 +4,7 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   gal
+  printing
   url_launcher_windows
 )
 

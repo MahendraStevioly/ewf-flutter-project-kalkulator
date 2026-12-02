@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../news/presentation/views/all_news_screen.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/services/history_service.dart';
@@ -131,7 +132,9 @@ class _DashboardViewState extends State<_DashboardView> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
-                  const SizedBox(height: 24), // Spacing pengganti Live Gold yang dihapus
+                  const SizedBox(height: 20),
+                  _buildComproCard(context),
+                  const SizedBox(height: 24),
                   _buildSectionHeader(
                     context,
                     title: 'Berita Terkini',
@@ -161,6 +164,8 @@ class _DashboardViewState extends State<_DashboardView> {
                   _buildFeatureList(context),
                   const SizedBox(height: 12),
                   _buildSettingsTile(context),
+                  const SizedBox(height: 12),
+                  _buildCustomerServiceTile(context),
                   const SizedBox(height: 12),
                   _buildSectionHeader(
                     context,
@@ -624,6 +629,143 @@ class _DashboardViewState extends State<_DashboardView> {
             onTap: () => Navigator.of(context).pushNamed(AppRoutes.commodityChart),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildComproCard(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: context.cardBg,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: context.borderColor),
+        boxShadow: [
+          if (!context.isDarkMode)
+            BoxShadow(
+              color: Colors.black.withAlpha(6),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withAlpha(28),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(
+              Icons.business_rounded,
+              color: AppColors.primary,
+              size: 22,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'PT Equityworld Futures',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: context.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Perusahaan pialang berjangka resmi yang melayani transaksi komoditas, indeks saham, dan emas fisik secara profesional dan terpercaya.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: context.textSecondary,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCustomerServiceTile(BuildContext context) {
+    return InkWell(
+      onTap: () async {
+        final uri = Uri.parse(
+          'https://wa.me/6289673014646?text=Halo%20CS%20EWF%2C%20saya%20ingin%20bertanya%20mengenai%20aplikasi%20EWF%20Utility.',
+        );
+        if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Tidak dapat membuka WhatsApp'),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          }
+        }
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          color: context.cardBg,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: context.borderColor),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: const Color(0xFF16A34A).withAlpha(25),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.support_agent_rounded,
+                color: Color(0xFF16A34A),
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Customer Service',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: context.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Hubungi kami via WhatsApp (0896-7301-4646)',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: context.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 14,
+              color: context.textMuted,
+            ),
+          ],
+        ),
       ),
     );
   }

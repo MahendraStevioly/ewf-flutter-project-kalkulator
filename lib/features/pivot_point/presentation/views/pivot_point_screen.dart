@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../viewmodels/pivot_point_viewmodel.dart';
 import '../widgets/newsmaker_table_widget.dart';
 import '../../../../core/services/image_capture_service.dart';
+import '../../../commodity_chart/presentation/widgets/embedded_chart_section.dart';
 class PivotPointScreen extends StatelessWidget {
   const PivotPointScreen({super.key});
 
@@ -182,57 +183,66 @@ class _PivotPointViewState extends State<_PivotPointView>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Pivot Point',
+                      'Konsep Transaksi • Pivot Point',
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: context.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    RichText(
-                      text: TextSpan(
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Color(0xFF64748B),
-                          height: 1.5,
+                    const SizedBox(height: 8),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: context.cardBg,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: context.borderColor),
+                      ),
+                      child: RichText(
+                        text: TextSpan(
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: context.textSecondary,
+                            height: 1.5,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: 'Pivot Point',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: context.textPrimary,
+                              ),
+                            ),
+                            const TextSpan(
+                              text:
+                                  ' adalah harga wajar atau harga pasaran, untuk menentukan aksi beli dan jual yang mengacu pada harga pembukaan (Open).\n\n',
+                            ),
+                            const TextSpan(
+                              text: '•  Open < Pivot Point  →  ',
+                            ),
+                            const TextSpan(
+                              text: 'BUY\n',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF16A34A),
+                              ),
+                            ),
+                            const TextSpan(
+                              text: '•  Open > Pivot Point  →  ',
+                            ),
+                            const TextSpan(
+                              text: 'SELL',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFFDC2626),
+                              ),
+                            ),
+                          ],
                         ),
-                        children: [
-                          TextSpan(
-                            text: 'Pivot Point',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: context.textPrimary,
-                            ),
-                          ),
-                          const TextSpan(
-                            text:
-                                ' adalah harga wajar atau harga pasaran, untuk menentukan aksi beli dan jual yang mengacu pada harga pembukaan (Open).\n\n',
-                          ),
-                          const TextSpan(
-                            text: '\u2022  Open < Pivot Point  \u2192  ',
-                          ),
-                          const TextSpan(
-                            text: 'BUY\n',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF16A34A),
-                            ),
-                          ),
-                          const TextSpan(
-                            text: '\u2022  Open > Pivot Point  \u2192  ',
-                          ),
-                          const TextSpan(
-                            text: 'SELL',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFFDC2626),
-                            ),
-                          ),
-                        ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
 
                     Container(
                       height: 44,
@@ -350,6 +360,9 @@ class _PivotPointViewState extends State<_PivotPointView>
                         ),
                       ),
                     ],
+
+                    const SizedBox(height: 20),
+                    const EmbeddedChartSection(),
 
                     if (viewModel.result != null) ...[
                       const SizedBox(height: 24),
@@ -649,42 +662,42 @@ class _PivotPointViewState extends State<_PivotPointView>
           ),
           child: Column(
             children: [
-              _levelRow('R4', data.r4, const Color(0xFFDC2626)),
+              _levelRow('R4', data.r4, const Color(0xFF16A34A)),
               _theDivider(context),
               _midpointRow('Mid R3/R4', mR4, context),
               _theDivider(context),
-              _levelRow('R3', data.r3, const Color(0xFFDC2626)),
+              _levelRow('R3', data.r3, const Color(0xFF16A34A)),
               _theDivider(context),
               _midpointRow('Mid R2/R3', mR3, context),
               _theDivider(context),
-              _levelRow('R2', data.r2, const Color(0xFFDC2626)),
+              _levelRow('R2', data.r2, const Color(0xFF16A34A)),
               _theDivider(context),
               _midpointRow('Mid R1/R2', mR2, context),
               _theDivider(context),
-              _levelRow('R1', data.r1, const Color(0xFFDC2626)),
+              _levelRow('R1', data.r1, const Color(0xFF16A34A)),
               _theDivider(context),
               _midpointRow('Mid PP/R1', mR1, context),
               _theDivider(context),
 
-              // Pivot Point (Tengah)
-              _levelRow('PP', data.pp, context.textPrimary, isPivot: true),
+              // Pivot Point (Tengah - Ditonjolkan)
+              _levelRow('PP', data.pp, AppColors.primary, isPivot: true),
               _theDivider(context),
 
               _midpointRow('Mid PP/S1', mS1, context),
               _theDivider(context),
-              _levelRow('S1', data.s1, const Color(0xFF16A34A)),
+              _levelRow('S1', data.s1, const Color(0xFFDC2626)),
               _theDivider(context),
               _midpointRow('Mid S1/S2', mS2, context),
               _theDivider(context),
-              _levelRow('S2', data.s2, const Color(0xFF16A34A)),
+              _levelRow('S2', data.s2, const Color(0xFFDC2626)),
               _theDivider(context),
               _midpointRow('Mid S2/S3', mS3, context),
               _theDivider(context),
-              _levelRow('S3', data.s3, const Color(0xFF16A34A)),
+              _levelRow('S3', data.s3, const Color(0xFFDC2626)),
               _theDivider(context),
               _midpointRow('Mid S3/S4', mS4, context),
               _theDivider(context),
-              _levelRow('S4', data.s4, const Color(0xFF16A34A)),
+              _levelRow('S4', data.s4, const Color(0xFFDC2626)),
             ],
           ),
         ),
@@ -712,12 +725,26 @@ class _PivotPointViewState extends State<_PivotPointView>
                         text: 'BUY\n',
                         style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF16A34A)),
                       ),
-                      const TextSpan(text: '\u2022  Open > Pivot Point  \u2192  '),
+                      const TextSpan(text: '•  Open > Pivot Point  →  '),
                       const TextSpan(
                         text: 'SELL',
                         style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFDC2626)),
                       ),
                     ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Divider(height: 1, color: context.dividerColor),
+                const SizedBox(height: 10),
+                Center(
+                  child: Text(
+                    'Dibuat oleh PT Equityworld Futures • EWF Utility',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      color: context.textMuted,
+                      letterSpacing: 0.4,
+                    ),
                   ),
                 ),
               ],
@@ -804,29 +831,63 @@ class _PivotPointViewState extends State<_PivotPointView>
     bool isPivot = false,
   }) {
     return Container(
-      color: isPivot
-          ? (context.isDarkMode
-                ? Colors.white.withAlpha(8)
-                : const Color(0xFFF8FAFC))
+      decoration: isPivot
+          ? BoxDecoration(
+              color: AppColors.primary.withAlpha(context.isDarkMode ? 35 : 22),
+              border: Border(
+                left: const BorderSide(color: AppColors.primary, width: 4),
+                top: BorderSide(color: AppColors.primary.withAlpha(80)),
+                bottom: BorderSide(color: AppColors.primary.withAlpha(80)),
+              ),
+            )
           : null,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        padding: EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: isPivot ? 16 : 13,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: isPivot ? FontWeight.w800 : FontWeight.w600,
-                color: color,
-              ),
+            Row(
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: isPivot ? 16 : 13,
+                    fontWeight: isPivot ? FontWeight.w900 : FontWeight.w700,
+                    color: color,
+                  ),
+                ),
+                if (isPivot) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: const Text(
+                      'PIVOT POINT',
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
             Text(
               formatNumber(value),
               style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
+                fontSize: isPivot ? 16 : 13,
+                fontWeight: isPivot ? FontWeight.w900 : FontWeight.w700,
                 color: color,
               ),
             ),

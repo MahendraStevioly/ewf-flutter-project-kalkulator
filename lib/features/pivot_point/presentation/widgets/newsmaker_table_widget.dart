@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../domain/entities/market_data.dart';
+import '../../../../core/services/pdf_export_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 
@@ -39,11 +40,37 @@ class NewsmakerTableWidget extends StatefulWidget {
 
 class _NewsmakerTableWidgetState extends State<NewsmakerTableWidget> {
   late ScrollController _scrollController;
+  bool _isExportingPdf = false;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ScrollController();
+  }
+
+  Future<void> _exportPdf() async {
+    if (_isExportingPdf) return;
+    setState(() => _isExportingPdf = true);
+    try {
+      await PdfExportService.previewAndPrintMarketHistory(
+        symbol: widget.selectedSymbol,
+        fallbackData: widget.histories,
+      );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Gagal membuat PDF: $e'),
+            backgroundColor: AppColors.negative,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isExportingPdf = false);
+      }
+    }
   }
 
   @override
@@ -89,44 +116,87 @@ class _NewsmakerTableWidgetState extends State<NewsmakerTableWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ── CHIP FILTER INSTRUMEN ──
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          physics: const BouncingScrollPhysics(),
-          child: Row(
-            children: symbols.map((sym) {
-              final isSelected = widget.selectedSymbol == sym;
-              return Padding(
-                padding: const EdgeInsets.only(right: 8.0),
-                child: ChoiceChip(
-                  label: Text(sym),
-                  selected: isSelected,
-                  onSelected: (selected) {
-                    if (selected) {
-                      widget.onChangeSymbol(sym);
-                      if (_scrollController.hasClients) {
-                        _scrollController.jumpTo(0);
-                      }
-                    }
-                  },
-                  showCheckmark: false,
-                  selectedColor: AppColors.primary,
-                  backgroundColor: context.chipBg, 
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    side: BorderSide(
-                      color: isSelected ? AppColors.primary : context.borderColor, 
-                    ),
-                  ),
-                  labelStyle: TextStyle(
-                    color: isSelected ? Colors.white : context.textSecondary, 
-                    fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                    fontSize: 13,
-                  ),
+        // ── CHIP FILTER INSTRUMEN & TOMBOL UNDUH PDF ──
+        Row(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                child: Row(
+                  children: symbols.map((sym) {
+                    final isSelected = widget.selectedSymbol == sym;
+                    final label = sym == 'Hang Seng'
+                        ? 'Hang Seng (HKK)'
+                        : sym == 'Nikkei'
+                            ? 'Nikkei (JPK)'
+                            : 'Gold';
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: ChoiceChip(
+                        label: Text(label),
+                        selected: isSelected,
+                        onSelected: (selected) {
+                          if (selected) {
+                            widget.onChangeSymbol(sym);
+                            if (_scrollController.hasClients) {
+                              _scrollController.jumpTo(0);
+                            }
+                          }
+                        },
+                        showCheckmark: false,
+                        selectedColor: AppColors.primary,
+                        backgroundColor: context.chipBg,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          side: BorderSide(
+                            color: isSelected
+                                ? AppColors.primary
+                                : context.borderColor,
+                          ),
+                        ),
+                        labelStyle: TextStyle(
+                          color:
+                              isSelected ? Colors.white : context.textSecondary,
+                          fontWeight:
+                              isSelected ? FontWeight.w800 : FontWeight.w600,
+                          fontSize: 13,
+                        ),
+                      ),
+                    );
+                  }).toList(),
                 ),
-              );
-            }).toList(),
-          ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            ElevatedButton.icon(
+              onPressed: _isExportingPdf ? null : _exportPdf,
+              icon: _isExportingPdf
+                  ? const SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const Icon(Icons.picture_as_pdf_rounded, size: 16),
+              label: const Text(
+                'PDF',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFDC2626),
+                foregroundColor: Colors.white,
+                elevation: 0,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+          ],
         ),
 
         const SizedBox(height: 16),

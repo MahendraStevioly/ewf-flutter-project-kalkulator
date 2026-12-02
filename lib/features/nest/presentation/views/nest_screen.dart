@@ -7,6 +7,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/number_formatter.dart';
 import '../viewmodels/nest_viewmodel.dart';
 import '../../../../core/services/image_capture_service.dart';
+import '../../../commodity_chart/presentation/widgets/embedded_chart_section.dart';
 class NestScreen extends StatelessWidget {
   const NestScreen({super.key});
 
@@ -167,69 +168,76 @@ class _NestViewState extends State<_NestView>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Konsep Nest',
+                      'Konsep Transaksi • Konsep Nest',
                       style: TextStyle(
-                        fontSize: 24,
+                        fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: context.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 8),
 
-                    RichText(
-                      text: TextSpan(
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Color(0xFF64748B),
-                          height: 1.5,
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: context.cardBg,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: context.borderColor),
+                      ),
+                      child: RichText(
+                        text: TextSpan(
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: context.textSecondary,
+                            height: 1.5,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: 'Konsep Nest',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: context.textPrimary,
+                              ),
+                            ),
+                            const TextSpan(
+                              text: ' adalah konsep ',
+                            ),
+                            TextSpan(
+                              text: 'Follow the Trend',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: context.textPrimary,
+                              ),
+                            ),
+                            const TextSpan(
+                              text: ' yang mengacu pada harga penutupan (Close).\n\n',
+                            ),
+                            const TextSpan(
+                              text: '•  Close > Open  →  ',
+                            ),
+                            const TextSpan(
+                              text: 'BUY\n',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF16A34A),
+                              ),
+                            ),
+                            const TextSpan(
+                              text: '•  Close < Open  →  ',
+                            ),
+                            const TextSpan(
+                              text: 'SELL',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFFDC2626),
+                              ),
+                            ),
+                          ],
                         ),
-                        children: [
-                          const TextSpan(
-                            text: 'Konsep Nest membandingkan harga ',
-                          ),
-                          TextSpan(
-                            text: 'Pembukaan (Open) hari ini ',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: context.textPrimary,
-                            ),
-                          ),
-                          const TextSpan(text: 'dengan harga '),
-                          TextSpan(
-                            text: 'Penutupan (Close) kemarin ',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: context.textPrimary,
-                            ),
-                          ),
-                          const TextSpan(
-                            text:
-                                'untuk menentukan aksi beli dan jual secara ringkas.\n\n',
-                          ),
-                          const TextSpan(
-                            text: '\u2022  Open < Close  \u2192  ',
-                          ),
-                          const TextSpan(
-                            text: 'BUY\n',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF16A34A),
-                            ),
-                          ),
-                          const TextSpan(
-                            text: '\u2022  Open > Close  \u2192  ',
-                          ),
-                          const TextSpan(
-                            text: 'SELL',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFFDC2626),
-                            ),
-                          ),
-                        ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
 
                     Container(
                       height: 44,
@@ -346,6 +354,9 @@ class _NestViewState extends State<_NestView>
                         ),
                       ),
                     ],
+
+                    const SizedBox(height: 20),
+                    const EmbeddedChartSection(),
 
                     if (viewModel.result != null) ...[
                       const SizedBox(height: 24),
@@ -605,36 +616,49 @@ class _NestViewState extends State<_NestView>
                       height: 1.5,
                     ),
                     children: [
-                      const TextSpan(text: 'Konsep Nest membandingkan harga '),
                       TextSpan(
-                        text: 'Pembukaan (Open) hari ini ',
+                        text: 'Konsep Nest',
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           color: context.textPrimary,
                         ),
                       ),
-                      const TextSpan(text: 'dengan harga '),
+                      const TextSpan(text: ' adalah konsep '),
                       TextSpan(
-                        text: 'Penutupan (Close) kemarin ',
+                        text: 'Follow the Trend',
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           color: context.textPrimary,
                         ),
                       ),
                       const TextSpan(
-                        text: 'untuk menentukan aksi beli dan jual secara ringkas.\n\n',
+                        text: ' yang mengacu pada harga penutupan (Close).\n\n',
                       ),
-                      const TextSpan(text: '\u2022  Open < Close  \u2192  '),
+                      const TextSpan(text: '•  Close > Open  →  '),
                       const TextSpan(
                         text: 'BUY\n',
                         style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF16A34A)),
                       ),
-                      const TextSpan(text: '\u2022  Open > Close  \u2192  '),
+                      const TextSpan(text: '•  Close < Open  →  '),
                       const TextSpan(
                         text: 'SELL',
                         style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFDC2626)),
                       ),
                     ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Divider(height: 1, color: context.dividerColor),
+                const SizedBox(height: 10),
+                Center(
+                  child: Text(
+                    'Dibuat oleh PT Equityworld Futures • EWF Utility',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      color: context.textMuted,
+                      letterSpacing: 0.4,
+                    ),
                   ),
                 ),
               ],
