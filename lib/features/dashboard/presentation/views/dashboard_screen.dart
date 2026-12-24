@@ -15,10 +15,19 @@ import 'package:kalkulator_pivot/features/news/presentation/viewmodels/news_view
 import 'package:kalkulator_pivot/features/nest/presentation/views/nest_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key});
+  const DashboardScreen({super.key, this.viewModel});
+
+  final DashboardViewModel? viewModel;
 
   @override
   Widget build(BuildContext context) {
+    if (viewModel != null) {
+      return ChangeNotifierProvider<DashboardViewModel>.value(
+        value: viewModel!,
+        child: const _DashboardView(),
+      );
+    }
+
     return ChangeNotifierProvider(
       create: (_) => DashboardViewModel(),
       child: const _DashboardView(),

@@ -3,7 +3,10 @@ import '../../data/services/news_service.dart';
 import '../../../dashboard/domain/entities/news_item.dart';
 
 class NewsViewModel extends ChangeNotifier {
-  final NewsService _service = NewsService();
+  NewsViewModel({NewsService? newsService})
+      : _service = newsService ?? NewsService();
+
+  final NewsService _service;
 
   bool isLoading = false;
   String? errorMessage;

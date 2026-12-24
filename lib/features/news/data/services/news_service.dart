@@ -4,6 +4,10 @@ import 'package:webfeed_plus/webfeed_plus.dart';
 import '../models/news_model.dart';
 
 class NewsService {
+  NewsService({http.Client? client}) : _client = client ?? http.Client();
+
+  final http.Client _client;
+
   // KITA GANTI SEMENTARA KE CNBC INDONESIA UNTUK TESTING
   static const String _rssUrl = 'https://www.cnbcindonesia.com/market/rss';
 
@@ -11,7 +15,7 @@ class NewsService {
     try {
       print('Mencoba mengambil berita dari: $_rssUrl');
 
-      final response = await http.get(
+      final response = await _client.get(
         Uri.parse(_rssUrl),
         headers: {
           'User-Agent':
