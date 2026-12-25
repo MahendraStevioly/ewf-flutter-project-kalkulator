@@ -1,13 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kalkulator_pivot/core/services/history_service.dart';
 import 'package:kalkulator_pivot/features/history/presentation/viewmodels/history_viewmodel.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUpAll(() {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  });
+
   group('HistoryViewModel', () {
     test('deleteItem updates local state lists and notifies listeners', () async {
       final viewModel = HistoryViewModel();
+      await HistoryService.instance.loadHistory();
       int notifyCount = 0;
       viewModel.addListener(() {
         notifyCount++;
